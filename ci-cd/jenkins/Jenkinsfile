@@ -1,0 +1,22 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+    stage('Azure Login') {
+      steps {
+        sh 'az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT_ID'
+      }
+    }
+    stage('Terraform') {
+      steps {
+        dir('terraform/envs/dev') {
+          sh 'terraform init'
+          sh 'terraform plan -out=tfplan'
+          sh 'terraform apply -auto-approve tfplan'
+        }
+      }
+    }
+  }
+}
