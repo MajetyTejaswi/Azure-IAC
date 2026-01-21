@@ -1,4 +1,4 @@
-Azure-IAC
+# Azure-IAC (Infrastructure as Code)
 
 A minimal, beginner-friendly Terraform repository for Azure data pipeline infrastructure — modeled after the `AWS-IAC` repo so teams can reuse the same learning flow.
 
@@ -38,7 +38,19 @@ azure-iac/
 	└── how-to-use.md
 ```
 
-## 🚀 Quick Start - Step by step
+### High-Level Layout
+
+- **`ci-cd/`** - CI/CD workflows
+  - `github-actions/` - workflows to run terraform in Cloud (login to Azure, init, plan/apply)
+  - `jenkins/` - Jenkinsfile example for CI
+- **`docs/`** - architecture diagram and how-to guides
+- **`scripts/`** - helper shell scripts to bootstrap backend and validate terraform
+- **`terraform/`**
+  - `global/` - provider & version pins
+  - `envs/` - environment-specific roots (dev, qa, prod)
+  - `modules/` - reusable Terraform modules (network, aks, storage, keyvault, sql, monitoring, etc.)
+
+## 🚀 Quick Start - Step by Step
 
 ### 1) Prerequisites
 
@@ -166,53 +178,3 @@ MIT License - see `LICENSE`
 ---
 
 Built to mirror the `AWS-IAC` learning flow for teams migrating to or learning Azure + Terraform.
-
-
- Azure-IAC (Infrastructure as Code)
-
-A minimal, beginner-friendly Terraform repository for Azure data pipeline infrastructure — modeled after the `AWS-IAC` repo so teams can reuse the same learning flow.
-
-## 📁 Repository Structure
-
-```
-azure-iac/
-├── README.md
-├── LICENSE
-├── .gitignore (optional)
-├── terraform/
-│   ├── global/
-│   │   ├── providers.tf            # Azure provider configuration (azurerm)
-│   │   └── versions.tf             # Terraform version constraints
-│   ├── modules/
-│   │   ├── network/                # VNet, subnets
-│   │   ├── storage_account/        # Storage accounts & containers (state/data)
-│   │   ├── aks_cluster/            # AKS cluster skeleton
-│   │   ├── key_vault/              # Key Vault for secrets
-│   │   ├── sql_server/             # Azure SQL Server module
-│   │   ├── monitoring/             # Log Analytics workspace
-│   │   └── (placeholders)          # e.g., data_factory, databricks, synapse
-│   ├── envs/
-│   │   ├── dev/                    # Dev environment: sample composition
-│   │   ├── qa/                     # QA environment (copy dev & adjust)
-│   │   └── prod/                   # Prod environment (copy dev & adjust)
-│   
-├── ci-cd/
-│   ├── github-actions/             # GitHub Actions workflows (terraform plan/apply)
-│   └── jenkins/                    # Jenkinsfile example
-├── scripts/
-│   ├── bootstrap_backend.sh        # Create storage account + container for remote state
-│   └── validate_terraform.sh       # Run fmt/init/validate for an env
-└── docs/
-	├── architecture-diagram.md
-	├── modules-overview.md
-	└── how-to-use.md
-```
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Azure subscription
-- Azure CLI (az)
-- Terraform >= 1.0
-
-### Deploy Dev Environment
